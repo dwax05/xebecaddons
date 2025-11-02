@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "xebecaddons",
+	"version": "${version}",
+	"name": "xebecAddons",
+	"description": "QOL mod for minepiece",
+	"authors": [
+		"afkthere"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/xebecaddons/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.afkthere.xebecAddons"
+		],
+		"client": [
+			"com.afkthere.entitytracker.HotspotVerboseLogger"
+		],
+    	"modmenu": [
+			"com.afkthere.client.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"xebecaddons.mixins.json",
+		{
+			"config": "xebecaddons.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"minecraft": "~1.21.8",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}
