@@ -1,4 +1,3 @@
-// com.afkthere.entitytracker.boss.BossSignature.java
 package com.afkthere.entitytracker.boss;
 
 import com.afkthere.entitytracker.cluster.ClusterSummary;
@@ -41,15 +40,13 @@ public final class BossSignature {
                    s.countInteractions == inter &&
                    s.countItemDisplays == itemDisp &&
                    s.countTextDisplays == textDisp &&
-                   s.totalSpawns == total &&
-                   s.tickSpan == span;
+                   s.totalSpawns == total;
         } else {
             return within(s.countAEC, aec, aecTol) &&
                    within(s.countInteractions, inter, interTol) &&
                    within(s.countItemDisplays, itemDisp, itemTol) &&
                    within(s.countTextDisplays, textDisp, textTol) &&
-                   within(s.totalSpawns, total, totalTol) &&
-                   withinLong(s.tickSpan, span, spanTol);
+                   within(s.totalSpawns, total, totalTol);
         }
     }
 
