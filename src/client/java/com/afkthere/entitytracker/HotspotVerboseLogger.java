@@ -3,6 +3,7 @@ package com.afkthere.entitytracker;
 import com.afkthere.entitytracker.cluster.ClusterSummary;
 import com.afkthere.timers.TimerBootstrap;
 import com.afkthere.commands.BossTimerCommands;
+import com.afkthere.entitytracker.boss.BossLifecycleWatcher;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -175,7 +176,7 @@ public final class HotspotVerboseLogger implements ClientModInitializer {
               cluster.tickSpan(),
               label);
 
-          com.afkthere.entitytracker.boss.BossRegistry.get().checkAndNotify(summary, tick);
+          com.afkthere.entitytracker.boss.BossRegistry.get().checkAndNotify(summary, tick, new HashSet<>(cluster.ids));
 
           clusters.remove(key);
         }
@@ -184,6 +185,7 @@ public final class HotspotVerboseLogger implements ClientModInitializer {
     XebecBosses.init();
     TimerBootstrap.init();
     BossTimerCommands.init();
+    BossLifecycleWatcher.init();
   }
 
   // ======= LOG LINES =======

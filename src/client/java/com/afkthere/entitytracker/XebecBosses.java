@@ -12,33 +12,35 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
 
 public final class XebecBosses {
-    public static void init() {
-        var luffy = BossSignature.builder("Luffy")
-            .hotspot(new BlockPos(105, 205, 10950))
-            .label("[BOSS-CLUSTER]")
-            .exactCounts(
-                2,   // aec
-                1,   // inter
-                16,  // itemDisp
-                0,   // textDisp
-                19,  // total
-                0    // span
-            )
-            .build();
+  public static void init() {
+    var luffy = BossSignature.builder("Luffy")
+        .hotspot(new BlockPos(105, 205, 10950))
+        .label("[BOSS-CLUSTER]")
+        .exactCounts(
+            2, // aec
+            1, // inter
+            16, // itemDisp
+            0, // textDisp
+            19, // total
+            0 // span
+        )
+        .build();
 
-        BossRegistry.get().registerSignature(luffy);
+    BossRegistry.get().addListener(new BossListener() {
+      @Override
+      public void onBossDetected(BossEvent e) {
+        if (e.signature.id.equals("Luffy")) {
+          Popups.title("Luffy Spawned!", "he's gonna slime u gang", 10, 60, 10);
+        }
+      }
 
-        // Example callback: start a 15-minute respawn timer + toast + sound, or trigger your entity tracker
-        BossRegistry.get().addListener(event -> {
-            if (event.signature.id.equals("Luffy")) {
-                Popups.title("Luffy Spawned!", "Respawns in 15:00", 10, 60, 10);
-                
-                var mc = Minecraft.getInstance();
-                SoundEvent sound = SoundEvents.NOTE_BLOCK_PLING.value();
-                mc.player.playSound(sound, 1.0f, 1.0f);
-
-                TimerService.get().start("Luffy", 900, 8, 8, 1.5f);
-            }
-        });
-    }
+      @Override
+      public void onBossDespawned(BossEvent e) {
+        if (e.signature.id.equals("Luffy")) {
+          Popups.title("Luffy Defeated!", "Respawn in 15:00", 10, 60, 10);
+          TimerService.get().start("Luffy", 900, 8, 8, 1.5f);
+        }
+      }
+    });
+  }
 }
